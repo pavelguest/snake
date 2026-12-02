@@ -105,7 +105,7 @@ function init() {
   };
 
   pickupsSinceLastCard = 0;
-  nextCardAt = 2 + Math.floor(Math.random() * 3);
+  nextCardAt = 1 + Math.floor(Math.random() * 3);
   rabbit = null;
   card = null;
   card = spawnCard();
@@ -315,7 +315,7 @@ function update() {
     card = spawnCard();
     pickupsSinceLastCard++;
 
-    if (pickupsSinceLastCard >= nextCardAt && snake.cells.length >= 4) {
+    if (pickupsSinceLastCard >= nextCardAt && snake.maxCells >= 4) {
       rabbit = spawnRabbit();
       pickupsSinceLastCard = 0;
       nextCardAt = 2 + Math.floor(Math.random() * 3);
