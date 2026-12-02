@@ -71,7 +71,6 @@ let score;
 let gameOver = false;
 let pickupsSinceLastCard = 0;
 let nextCardAt = 0;
-const CARD_TTL = 5; // seconds
 let rabbit = null;
 let card = null;
 
@@ -106,7 +105,7 @@ function init() {
   };
 
   pickupsSinceLastCard = 0;
-  nextCardAt = 3 + Math.floor(Math.random() * 3);
+  nextCardAt = 2 + Math.floor(Math.random() * 3);
   rabbit = null;
   card = null;
   card = spawnCard();
@@ -148,7 +147,7 @@ function spawnRabbit() {
 
   if (!position) return null;
 
-  return { ...position, ttl: CARD_TTL };
+  return position;
 }
 
 function spawnCard() {
@@ -312,13 +311,14 @@ function update() {
     updateHud();
     showScoreEffect(+1);
 
+    rabbit = null;
     card = spawnCard();
     pickupsSinceLastCard++;
 
     if (pickupsSinceLastCard >= nextCardAt && snake.cells.length >= 4) {
       rabbit = spawnRabbit();
       pickupsSinceLastCard = 0;
-      nextCardAt = 3 + Math.floor(Math.random() * 3);
+      nextCardAt = 2 + Math.floor(Math.random() * 3);
     }
   }
 
@@ -333,14 +333,6 @@ function update() {
     updateHud();
     showScoreEffect(-1);
     rabbit = null;
-  }
-
-  if (rabbit) {
-    rabbit.ttl -= step / 1000;
-
-    if (rabbit.ttl <= 0) {
-      rabbit = null;
-    }
   }
 
   for (let i = 1; i < snake.cells.length; i++) {
