@@ -333,6 +333,7 @@ function update() {
     updateHud();
     showScoreEffect(-1);
     rabbit = null;
+    card = spawnCard();
   }
 
   for (let i = 1; i < snake.cells.length; i++) {
