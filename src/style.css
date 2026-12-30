@@ -1,10 +1,27 @@
 :root {
-  /* --bg: #111111;
-  --canvas-bg: #000000;
-  --text: #ffffff; */
+  color-scheme: light;
+
   --bg: #f4f6f8;
   --canvas-bg: #ffffff;
   --text: #1f2937;
+  --border: rgba(0, 0, 0, 0.3);
+  --overlay: rgba(0, 0, 0, 0.7);
+  --panel: #ffffff;
+  --positive: #16a34a;
+  --negative: #ef3340;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #12151c;
+  --canvas-bg: #20242e;
+  --text: #ffffff;
+  --border: rgba(255, 255, 255, 0.12);
+  --overlay: rgba(0, 0, 0, 0.72);
+  --panel: #20242e;
+  --positive: #4ade80;
+  --negative: #ff5c73;
 }
 
 body {
@@ -41,7 +58,7 @@ canvas {
   max-height: min(90vw, 90dvh);
   aspect-ratio: 1;
   background: var(--canvas-bg);
-  border: 1px solid rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
   border-radius: 12px;
   -webkit-user-select: none;
           user-select: none;
@@ -69,15 +86,15 @@ canvas {
   pointer-events: none;
   opacity: 0;
   white-space: nowrap;
-  color: #16a34a;
+  color: var(--positive);
 }
 
 #scoreEffect.negative {
-  color: #ef3340;
+  color: var(--negative);
 }
 
 #scoreEffect.positive {
-  color: #16a34a;
+  color: var(--positive);
 }
 
 #scoreEffect.show {
@@ -119,7 +136,7 @@ canvas {
   env(safe-area-inset-left, 0);
   font-size: 24px;
   text-align: center;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--overlay);
 
   gap: 8px;
   inset: 0;
@@ -128,7 +145,7 @@ canvas {
 .gameoverBox {
   padding: 30px;
   text-align: center;
-  background: #ffffff;
+  background: var(--panel);
   border-radius: 10px;
   animation: scaleIn 0.4s ease;
 }

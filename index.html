@@ -7,6 +7,33 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Осторожно, зайцы!</title>
+    <style>
+      html {
+        background: #f4f6f8;
+      }
+
+      html[data-theme="dark"] {
+        background: #12151c;
+      }
+    </style>
+    <script>
+      (function () {
+        var theme = window.__GAME_THEME__;
+        var manual = theme === "dark" || theme === "light";
+
+        if (!manual) {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+
+        window.__GAME_THEME_MANUAL__ = manual;
+        document.documentElement.dataset.theme =
+          theme === "dark" ? "dark" : "light";
+      })();
+    </script>
   </head>
   <body>
     <div id="hud">Счёт: 0</div>

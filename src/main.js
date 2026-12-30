@@ -5,6 +5,35 @@ import busHeadUrl from "./assets/bus-head.svg";
 import busBodyUrl from "./assets/bus-body.svg";
 import busBackUrl from "./assets/bus-back.svg";
 
+function applyGameTheme(theme) {
+  if (theme !== "dark" && theme !== "light") return;
+  document.documentElement.dataset.theme = theme;
+}
+
+function setGameTheme(theme) {
+  if (theme !== "dark" && theme !== "light") return;
+  window.__GAME_THEME_MANUAL__ = true;
+  applyGameTheme(theme);
+}
+
+window.setGameTheme = setGameTheme;
+window.getGameTheme = () =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+if (window.matchMedia) {
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const handleSystemThemeChange = (event) => {
+    if (window.__GAME_THEME_MANUAL__) return;
+    applyGameTheme(event.matches ? "dark" : "light");
+  };
+
+  if (systemTheme.addEventListener) {
+    systemTheme.addEventListener("change", handleSystemThemeChange);
+  } else if (systemTheme.addListener) {
+    systemTheme.addListener(handleSystemThemeChange);
+  }
+}
+
 const canvas = document.getElementById("game");
 const context = canvas.getContext("2d");
 
